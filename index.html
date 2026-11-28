@@ -66,7 +66,7 @@
 
         <a href="#links_donate" class="menu-button">Links / Donate</a>
 
-        <a href="https://bitcoinaio.com/" class="menu-button">BitcoinAIO</a>
+        <a href="https://bitcoinaio.com/" class="menu-button bitcoinaio">BitcoinAIO</a>
 
         <a href="#disclaimer" class="menu-button disclaimer">Disclaimer</a>
         
@@ -256,11 +256,11 @@
 
         <div class="link-tab">
 
-            <a onclick="copyBTCAddress()">
+            <a onclick="copyAddress('bc1qqlzqw42skkgyrwg89nzxhjlm22sr02scyetvex', 'BTC')">
                 <img src="material/btc.png" class="link-icon" title="Copy address to donate BTC (SHA256)" alt="Donate BTC to: bc1qqlzqw42skkgyrwg89nzxhjlm22sr02scyetvex">
             </a>
 
-            <a onclick="copyXBTAddress()">
+            <a onclick="copyAddress('bc1qpgp5mzw0ukdf7qysj94w5vwetah2q7a7lnt7m9', 'XBT')">
                 <img src="material/xbt.webp" class="link-icon" title="Copy address to donate XBT (Blake2B)" alt="Donate XBT to: bc1qpgp5mzw0ukdf7qysj94w5vwetah2q7a7lnt7m9">
             </a>
 
@@ -283,28 +283,18 @@
     
 
     <!-- Copy BTC donate address -->
+
     <script>
         
-        function copyBTCAddress() {
-            const address = "bc1qqlzqw42skkgyrwg89nzxhjlm22sr02scyetvex";
+        function copyAddress(destination, ticker) {
+            const address = destination;
             navigator.clipboard.writeText("");
             navigator.clipboard.writeText(address);
-            alert(`BTC address copied to clipboard! (${address})`);
+            alert(`${ticker} address copied to clipboard! (${address})`);
         }
 
     </script>
 
-    <script>
-        
-        function copyXBTAddress() {
-            const address = "bc1qpgp5mzw0ukdf7qysj94w5vwetah2q7a7lnt7m9";
-            navigator.clipboard.writeText("");
-            navigator.clipboard.writeText(address);
-            alert(`XBT address copied to clipboard! (${address})`);
-        }
 
-    </script>
-        
-        
 </body>
 </html>
